@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "djema_market"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

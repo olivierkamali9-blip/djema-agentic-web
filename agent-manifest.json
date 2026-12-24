@@ -1,0 +1,78 @@
+{
+  "brand": "Djema Bunia Assistant",
+  "networks": [
+    {
+      "name": "djema_market",
+      "front_man": "djema_assistant",
+      "hocon": "./djema_market.network.json",
+      "description": "Compare prices on a demo marketplace for Bunia, get a suggested offer and save a message to the seller in French, Swahili or Lingala once you confirm.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Is the Itel A60 phone priced fairly compared with other phones?",
+        "Add the cheapest bicycle to my shortlist",
+        "Help me offer a fair price for the Tecno Spark 10 in French and save the offer",
+        "Can you call the seller on the phone for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "djema_market",
+    "front_man": "djema_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5132"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "djema_market",
+        "front_man": "djema_assistant",
+        "aliases": [
+          "djema_market",
+          "djema_assistant"
+        ],
+        "url": "djema_market"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "assess_price",
+      "shortlist_add",
+      "send_offer"
+    ]
+  }
+}

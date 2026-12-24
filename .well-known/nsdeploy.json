@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "djema_market",
+      "front_man": "djema_assistant",
+      "aliases": [
+        "djema_market",
+        "djema_assistant"
+      ],
+      "url": "djema_market"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

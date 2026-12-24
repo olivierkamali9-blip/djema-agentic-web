@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Djema Bunia · an open agentic marketplace (demo)</title>
+  <meta name="description" content="Demo marketplace for Bunia, DR Congo, whose price-negotiation assistant runs in your browser with your own AI key.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Djema <span>Bunia</span></h1>
+    <p>Local classified ads with a price-negotiation assistant. <strong>Demo site: every listing is invented, and no real seller is ever contacted.</strong></p>
+  </header>
+  <main>
+    <section class="layout">
+      <div>
+        <h2>Listings</h2>
+        <div id="listings" class="grid"></div>
+      </div>
+      <aside id="side" class="side"></aside>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the Djema assistant</h2>
+  <p>It compares prices with similar listings, tells you what to offer, writes the message to the seller in French, Swahili or Lingala, and saves the offer once you confirm. It runs in your browser with your own AI key.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+  </main>
+  <footer>
+    <p>Built by G-Tech (Bunia) for the Open Agentic Web Challenge. The agent network is public: <a href="djema_market.network.json">djema_market.network.json</a> · <a href="agent-manifest.json">agent-manifest.json</a> · <a href="https://github.com/olivierkamali9-blip/djema-agentic-web">source code</a>.</p>
+  </footer>
+</body>
+</html>
